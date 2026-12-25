@@ -1,3 +1,18 @@
+turnkey-gitea28-beta-19.1.1 (1) turnkey; urgency=low
+
+  * Update Gitea from v1.27.1 to v28.5.0 (upstream dropped the leading '1.'
+    from its version numbers). 'beta': personal build, not an official
+    release.
+
+  * Update the Gitea release signing key: same key, new expiry date (the one
+    included until now had expired in 2024).
+
+  * Nginx: pass WebSocket connections on, used by Gitea 28 for notifications.
+
+  * Rebuilt on TurnKey Core 19.1.1.
+
+ -- Daniele Lolli (UncleDan) <github@uncledan.it>  Fri, 25 Dec 2026 20:45:00 +0100
+
 turnkey-gitea-19.0 (1) turnkey; urgency=low
 
   * Install latest upstream version of Gitea: v1.27.1.

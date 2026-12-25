@@ -1,3 +1,9 @@
+# WebSocket (notifications): keep the upgrade headers only when requested
+map $http_upgrade $connection_upgrade {
+	default upgrade;
+	'' '';
+}
+
 upstream gitea {
 	server unix:/home/git/run/gitea.sock fail_timeout=0;
 }
