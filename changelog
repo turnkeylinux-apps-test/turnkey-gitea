@@ -1,3 +1,11 @@
+turnkey-gitea-19.1.2 (1) turnkey; urgency=medium
+
+  * Update Gitea from 28.4.0 to 28.5.0.
+  * Refresh the Gitea release signing key: same key, new expiry date.
+  * Nginx: pass WebSocket connections on to Gitea, used for notifications.
+
+ -- Daniele Lolli (UncleDan) <github@uncledan.it>  Sat, 26 Dec 2026 09:00:00 +0100
+
 turnkey-gitea-19.1.1 (1) turnkey; urgency=high
 
   * Generate a unique machine ID when a fresh installation starts, so
