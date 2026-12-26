@@ -12,19 +12,22 @@ and on top of that:
 
 - Gitea configurations:
    
-   - Gitea binary installed from latest upstream to /home/git/gitea.
+   - Gitea 28.5.0 binary installed from upstream to /home/git/gitea.
 
      **Security note**: Updates to Gitea may require supervision so
      they **ARE NOT** configured to install automatically. See the
-     "Updating to a new version" section in the `Gitea documentation`_
-     for upgrade instructions.
+     `Gitea upgrade documentation`_ for instructions.
 
    - Set Gitea admin password and email on firstboot (convenience,
      security).
    - Set Gitea domain to serve on first boot (convenience).
    - Pre-configured to use MySQL (MariaDB) (recommended for production).
    - Includes Nginx pre-configured to reverse proxy to Gitea daemon, with
-     SSL support out of the box (performance, security).
+     SSL support out of the box (performance, security). WebSocket
+     connections, used for notifications, are passed on as well.
+   - reStructuredText (.rst) files are shown as formatted pages, like
+     Markdown ones. They are rendered with "rst2html --no-file-insertion
+     --no-raw".
 
 - Includes postfix MTA (bound to localhost) for sending of email (e.g.
   password recovery). Also includes webmin postfix module for
@@ -48,9 +51,9 @@ Credentials *(passwords set at first boot)*
 -  Webmin, SSH, MySQL: username **root**
 -  Gitea: username **gitea** (or email entered at firstboot)
 
-.. _Gitea: https://gitea.io
-.. _Gitea documentation: https://docs.gitea.io/en-us/install-from-binary/
+.. _Gitea: https://about.gitea.com/
+.. _Gitea upgrade documentation: https://docs.gitea.com/installation/upgrade-from-gitea
 .. _TurnKey Core: https://www.turnkeylinux.org/core
 .. _Gitea Actions: https://docs.gitea.com/usage/actions/overview
-.. _Act runner: https://dl.gitea.com/act_runner/
+.. _Act runner: https://dl.gitea.com/gitea-runner/
 .. _act_runner Readme: https://gitea.com/gitea/act_runner/src/branch/main/examples#readme

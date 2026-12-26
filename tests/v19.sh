@@ -29,6 +29,15 @@ curl "${curl_args[@]}" --netrc-file "$work/netrc" \
 python3 -c 'import json,sys; assert json.load(open(sys.argv[1]))["name"] == "qa-v19"' \
     "$work/repo.json"
 
+# reStructuredText files are shown as formatted pages
+python3 -c 'import base64,json; print(json.dumps({"message": "rst", "content": base64.b64encode(b"T\n=\n\n*word*\n").decode()}))' \
+    >"$work/rst.json"
+curl "${curl_args[@]}" --netrc-file "$work/netrc" \
+    -H 'Content-Type: application/json' --data @"$work/rst.json" \
+    "$base/api/v1/repos/gitea/qa-v19/contents/README.rst" >/dev/null
+curl "${curl_args[@]}" "$base/gitea/qa-v19" >"$work/rst.html"
+grep -Fq '<em>word</em>' "$work/rst.html"
+
 runuser -u git -- test ! -w /home/git/gitea
 runuser -u git -- test ! -w /home/git/custom/templates/custom/footer.tmpl
 runuser -u git -- test ! -w /etc/gitea/app.ini

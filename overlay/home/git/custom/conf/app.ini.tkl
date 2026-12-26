@@ -16,7 +16,7 @@ UNIX_SOCKET_PERMISSION = 666
 [markup.restructuredtext]
 ENABLED = true
 FILE_EXTENSIONS = .rst
-RENDER_COMMAND = rst2html
+RENDER_COMMAND = rst2html --no-file-insertion --no-raw
 IS_INPUT_FILE = false
 
 [mailer]
